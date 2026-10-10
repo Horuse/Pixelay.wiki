@@ -14,23 +14,30 @@ new Canvas(center, yawDegrees, pitchDegrees, contentFacingYawOffset, depthOffset
 | `yawDegrees` | Facing, Minecraft yaw (`0` = south, `90` = west, …) |
 | `pitchDegrees` | Tilt; `-90` lays the canvas flat facing up |
 | `contentFacingYawOffset` | Extra yaw for the content only, to match a background model with a baked facing |
-| `depthOffset` | Pushes every component out of the plane (blocks), e.g. when the background is in front of the wall |
+| `depthOffset` | The canvas surface: where your background's face is, in blocks in front of `center` (see [[Layers]]) |
 | `resolution` | `new CanvasResolution(pixelWidth, pixelHeight, blockWidth, blockHeight)` |
 | `paddingPx` | Edge inset used by `anchorX/anchorY` |
 
 ## Resolution
 
 `CanvasResolution(256, 144, 4, 2.25)` means 256×144 pixels stretched over 4×2.25 blocks.
-Keep the pixel and block aspect ratios equal, otherwise text is scaled unevenly.
+Keep pixels square: `pixelWidth / pixelHeight` must equal `blockWidth / blockHeight`. Text is scaled by
+the pixel height while boxes use both sizes, so with non-square pixels texts no longer fill their boxes;
+Pixelay logs a warning for such a canvas.
 
 Text size is given per component in canvas pixels, so the same layout works on a small sign or a
 huge wall: change the block size and everything scales.
+
+## Clicks
+
+A canvas is not clickable in the world by default. `canvas.worldClicks(true)` makes it so; see
+[[Clicks and Cursor]].
 
 ## Useful methods
 
 | Method | Returns |
 |--------|---------|
-| `pixelToWorld(x, y)` | World location of a pixel (pushed out by `text.normal-offset`) |
+| `pixelToWorld(x, y)` | World location of a pixel on the text layer, in front of the surface |
 | `anchorX(HAlign)`, `anchorY(VAlign)`, `anchorPoint(h, v)` | Edge/centre coordinates inside the padding |
 | `pixelFromRay(origin, direction)` | The pixel a ray hits, or `null` outside the canvas |
 | `rayPlanePixel(origin, direction)` | Same, but also outside the bounds (for clamping) |

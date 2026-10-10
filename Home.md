@@ -17,7 +17,9 @@ care of world transforms, rotation, exact font measurement, alignment, click hit
 | [[Render Modes]] | Server, per-player and packet-only entities |
 | [[Text Content]] | Constant, live and PlaceholderAPI text |
 | [[Layout]] | Box model, rows/columns, grid, stack, wrapping |
-| [[Clicks and Cursor]] | Click routing, hit testing, custom cursors, spectator screens |
+| [[Clicks and Cursor]] | How clicks reach your buttons, hit zones, the cursor |
+| [[Screens]] | Full-screen UIs: camera, cursor, clicks and size calibration in one call |
+| [[Layers]] | What is drawn in front of what, and the canvas surface |
 | [[Surfaces]] | Automatic refresh and self-healing |
 | [[Resource Pack Glyphs]] | Exact widths for custom font characters |
 | [[Debugging]] | `/pixelay debug layout` and what the colours mean |
@@ -31,6 +33,7 @@ care of world transforms, rotation, exact font measurement, alignment, click hit
 |---------|-------|
 | [[Example: Info Board]] | A static board with a title and live placeholders |
 | [[Example: Leaderboard]] | A grid table that refreshes every second |
-| [[Example: Menu Screen]] | A private full-screen menu with a cursor and clicks |
+| [[Example: Menu Screen]] | A full-screen menu with `ScreenSession` |
 | [[Example: Card Grid]] | Selectable cards in a CSS grid with spans |
 | [[Example: Custom Cursor]] | A resource-pack cursor with an exact hot spot |
+| [[Example: Map Markers]] | Clickable markers on a lying world map with `mountAt` |

@@ -1,6 +1,6 @@
 # Example: Card Grid
 
-Selectable cards in a grid that fills column by column; a card can span several rows. Each card is a whole clickable box with an id for hover effects.
+Selectable cards in a grid that fills column by column; a card can span several rows. Each card is a whole clickable box with an id for hover effects. Use it as the content of a [[Screens|screen]] (hover comes from `onHover`) or on a canvas with `worldClicks(true)`.
 
 ```java
 import static dev.horuse.pixelay.layout.Layout.*;

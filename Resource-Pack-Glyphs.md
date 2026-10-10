@@ -12,7 +12,14 @@ Pixelay reads them from the pack.
 
 Pixelay reads `assets/minecraft/font/default.json` of every pack, follows `reference` providers,
 measures every `bitmap` (and `space`) character the same way the client does and writes the result to
-`font-widths.generated.yml`, with the pack and texture of every entry. That file is rewritten on every
+`font-widths.generated.yml`, with the pack and texture of every entry:
+
+```yaml
+"\uE324": { advance: 11, ascent: 8, height: 10 }  # MyPack: myserver:font/icons/medic.png
+```
+
+`advance` is the glyph's width; `ascent` and `height` are copied from its provider, so Pixelay knows where
+a glyph taller than a text line is drawn and sizes, aligns and makes clickable the whole icon. That file is rewritten on every
 start and reload: do not edit it.
 
 Several packs? The first one that defines a character wins, like the client's pack list. Set the order
@@ -27,11 +34,13 @@ resource-packs:
 
 ## Manual
 
-`font-widths.yml` is yours; its entries always win over the generated ones:
+`font-widths.yml` is yours; its entries always win over the generated ones. An entry is the advance
+alone or the full form:
 
 ```yaml
 glyphs:
-  "": 12
+  "\uE000": 12
+  "\uE001": { advance: 17, ascent: 6, height: 16 }
 ```
 
 The value is the character's **advance** in font pixels. For a bitmap glyph the client computes it
@@ -50,8 +59,18 @@ advance = round(inkWidth × height / cellHeight) + 1
 
 Example: an 11×17 cursor with `"height": 17` → `round(11 × 17/17) + 1 = 12`.
 
-## Tips for pixel-perfect icons
+## Draw icons without transparent margins
 
-- Transparent columns on the **left** of a glyph shift its drawing right; trim them in the texture.
-- `ascent` moves the glyph up relative to the line: with `ascent: 7` the top of the glyph is the
-  top of the text box (like vanilla letters).
+Crop every icon texture to its drawing: no transparent rows or columns around it. The box of a glyph is
+its cell (and its line), not its visible pixels, so empty margins push the drawing away from where the
+box is aligned:
+
+- with margins, `justifySelf(END)` puts the *box* in the corner and the drawing stays a few pixels away,
+  and you end up fixing it with negative margins;
+- without them the box is the drawing: alignment, backgrounds and click zones fit exactly.
+
+Also:
+
+- transparent columns on the **left** count in the width and shift the drawing right;
+- the glyph is drawn from `7 - ascent` to `7 - ascent + height` font pixels below the line top; with
+  `ascent: 7` its top is the top of the line, like vanilla letters.

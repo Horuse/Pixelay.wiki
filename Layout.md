@@ -20,7 +20,20 @@ ui.refresh();       // re-layout (texts may change size); only moved elements ge
 ui.despawn();
 ```
 
-The root always fills the whole canvas.
+`mount` fills the whole canvas. To place a small layout at a point instead (a marker, a tooltip), use
+`mountAt`:
+
+```java
+MountedLayout marker = mountAt(x, y, HAlign.CENTER, VAlign.MIDDLE,
+    column(node(icon).anchor(), label).align(Align.CENTER).gap(10)
+);
+marker.spawn(canvas);
+```
+
+The tree gets its natural size (never wider than the canvas, texts wrap) and is aligned to `(x, y)` like a
+single component. If a box is marked `anchor()`, that box is aligned to the point and the rest follows it:
+above, the icon is centred on the point and the label hangs below. Only one anchor counts (a warning is
+logged for more). See [[Example: Map Markers]].
 
 ## Building blocks
 
@@ -49,7 +62,8 @@ Components can be passed directly (`row(title, button)`); use `node(component)` 
 | `justifySelf(Align)` | `justify-self` (horizontal) |
 | `rowSpan(n)`, `columnSpan(n)`, `gridRow(line)`, `gridColumn(line)` | grid placement |
 | `background(0xAARRGGBB)` | `background-color` (padding included, margin not) |
-| `id(String)` | for `idAt(px, py)` hit testing |
+| `id(String)` | for `idAt(px, py)` hit testing and screen hover |
+| `anchor()` | the box pinned to the point of `mountAt` |
 | `onClick(player -> …)` | click handler for the whole box |
 
 `Insets(top, right, bottom, left)`, plus `Insets.all(v)`, `Insets.of(vertical, horizontal)`,
@@ -64,8 +78,8 @@ column(title, body).padding(12).background(0xC0101820)        // dark translucen
 row(icon, label).padding(4).background(0xFF2A6B2A)            // opaque green bar
 ```
 
-Backgrounds are drawn exactly over the box. Nested boxes are drawn above their parents, and all of
-them under the text. A layout of fake or per-player components shows its backgrounds to the same
+Backgrounds are drawn exactly over the box, in painting order (see [[Layers]]): nested boxes above their
+parents, later siblings above earlier ones, text above its own background. A layout of fake or per-player components shows its backgrounds to the same
 player; a layout of server components shows them to everyone.
 
 ## Rows and columns
@@ -117,8 +131,12 @@ broken; a word wider than its box overflows (shown red in [[Debugging]]).
 
 ## Clicks and hit testing
 
+A clickable component is clicked on its whole box, padding included; a box with `onClick` on its whole
+box too. The one drawn on top wins. Clicks reach the layout by themselves on a canvas with
+`worldClicks(true)` or in a [[Screens|screen]]; you can also route them yourself:
+
 ```java
-ui.click(px, py, player);   // the deepest box with onClick under the point, else a clickable component
+ui.click(px, py, player);   // the topmost clickable box under the point
 ui.idAt(px, py);            // the deepest box id under the point (hover effects)
 ```
 

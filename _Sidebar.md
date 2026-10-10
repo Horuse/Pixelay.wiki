@@ -9,6 +9,8 @@
 - [[Text Content]]
 - [[Layout]]
 - [[Clicks and Cursor]]
+- [[Screens]]
+- [[Layers]]
 - [[Surfaces]]
 - [[Resource Pack Glyphs]]
 - [[Debugging]]
@@ -22,3 +24,4 @@
 - [[Example: Menu Screen]]
 - [[Example: Card Grid]]
 - [[Example: Custom Cursor]]
+- [[Example: Map Markers]]

@@ -20,14 +20,19 @@ Background for contributors and the curious: the client rules Pixelay is built o
 - A `TextDisplay` stands at the **bottom-centre** of its text block; the block grows upwards.
 - The client draws the text from `1 − W/2` font px (W = widest advance), so the drawing is centred
   on the entity. Pixelay offsets the entity so the drawing lands exactly in the box.
-- There are 2 font px under the glyphs (descender space + line gap). Pixelay compensates it
-  according to the vertical alignment (`text.bottom-gap-font-px`).
+- The entity stands at the end of the last line, whatever the alignment, so the drawing always fills its
+  box. A line box is the extent of its glyphs: 0..9 for vanilla letters, `7 - ascent` to
+  `7 - ascent + height` for a bitmap glyph.
 
 ## Backgrounds
 
 The client's own text background is uneven (1 px larger on the left and top, and covering the
 trailing spacing). Pixelay never uses it: backgrounds and debug highlights are separate panels — a
 one-space `TextDisplay` whose background is stretched with a non-uniform scale exactly over the box.
+
+## Depth
+
+See [[Layers]]: steps in CSS painting order in front of the canvas surface.
 
 ## Wrapping
 

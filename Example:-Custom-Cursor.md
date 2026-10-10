@@ -1,6 +1,6 @@
 # Example: Custom Cursor
 
-A cursor drawn with a resource-pack character. Pixelay must know its width (put the pack into `plugins/Pixelay/resourcepacks/`, see [[Resource Pack Glyphs]]) and its hot spot.
+A cursor drawn with a resource-pack character (give it to a screen with `ScreenSession.Builder.cursor`). Pixelay must know its width (put the pack into `plugins/Pixelay/resourcepacks/`, see [[Resource Pack Glyphs]]) and its hot spot.
 
 ```java
 import dev.horuse.pixelay.components.CanvasCursor;
@@ -11,11 +11,11 @@ public final class CustomCursor {
     private CustomCursor() {}
 
     /**
-     * An arrow from the resource pack: character , 17 font px tall, its tip in the top-left
+     * An arrow from the resource pack: character \uE000, 17 font px tall, its tip in the top-left
      * pixel of the texture, so the hot spot is (0, 0).
      */
     public static CanvasCursor arrow(Player viewer) {
-        return new CanvasCursor(viewer, "", 17, 0, 0);
+        return new CanvasCursor(viewer, "\uE000", 17, 0, 0);
     }
 }
 ```

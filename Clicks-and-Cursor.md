@@ -1,47 +1,57 @@
 # Clicks and Cursor
 
-## Server and per-player components
+Every click on a canvas takes one path: it becomes a **canvas pixel**, and that pixel goes to the
+clickable boxes under it. Where the click comes from does not matter, so a button works the same on a
+wall, on a table map or on a full-screen screen.
 
-`CanvasButton` (server or `.packet`) spawns an `Interaction` entity over its text box.
-Pixelay routes the click to your handler; nothing else to do.
+## Where clicks come from
 
-## Fake components and layouts
+| Source | How | Use it for |
+|--------|-----|------------|
+| World | `canvas.worldClicks(true)` | Boards, maps, terminals players walk up to |
+| Screen | [[Screens]] (`ScreenSession`) | Full-screen menus with a cursor |
+| Your code | `CanvasClicks.click(canvas, viewer, px, py, player)` | Commands, items, your own input |
 
-Fake components exist only on the client, so the server cannot see clicks on them. Resolve them
-yourself:
+### World clicks
 
-1. Get the pixel the player looks at: `canvas.pixelFromRay(eye, direction)`.
-2. Ask the layout: `layout.click(px, py, player)` (or `CanvasLayout.contains(...)` for single
-   components).
+```java
+Canvas canvas = new Canvas(center, yaw, resolution).worldClicks(true);
+```
 
-## Full-screen spectator screens
+Pixelay lays invisible `Interaction` tiles over the canvas plane. They only notice *that* a player
+clicked; *where* is decided by the player's look ray hitting the plane. So the hit zone is exactly the
+drawn box, whatever the canvas rotation: an `Interaction` is an axis-aligned box with a square base and
+can never follow a rotated or lying canvas by itself.
 
-For menus the player is usually in spectator mode looking at a canvas in front of the camera.
-Spectators cannot hit entities, so Pixelay offers:
+- Off by default: a canvas with its own input (a screen) spawns nothing extra.
+- Set it before spawning anything clickable.
+- The tiles depend on the orientation: a few flat squares for a lying canvas aligned with the world
+  axes, columns for a standing one, small cubes for a tilted one. Size: `clicks.hit-tile-size`.
+- A click must come from the same world and within `clicks.max-distance` blocks (eye to the clicked
+  point). Clicks are packets handled before the server's own reach check, so this also stops modified
+  clients clicking from afar.
+- Private (`fake`/`packet`) components get tiles only their viewer can click.
 
-- **`CanvasClickCatcher`** — receives the player's click (via the spectate packet) without any
-  entity in front of the camera.
-- **`CanvasClickCatcher.registerCameraReset(player, reset)`** — called when the click would move the
-  spectator camera, so you can put it back.
-- **Sneak-dismount blocking** (`clicks.block-sneak-dismount`) and **chat suppression**
-  (`ChatSuppression.suppress(player)` / `restore(player)`).
+## What gets clicked
+
+- In a [[Layout]], a clickable component is clicked on its **whole box, padding included**:
+  `node(button).padding(10)` grows the click zone; `margin` does not.
+- A box with `onClick` is clicked on its whole box too.
+- When several overlap, the one drawn on top wins (see [[Layers]]).
+- Outside a layout, a component is clicked on its text box.
 
 ## Cursor
 
-`CanvasCursor` draws a glyph where the player looks. Each tick (or on look packets):
+`CanvasCursor` draws a glyph on the pointed pixel:
 
 ```java
-double[] pixel = canvas.rayPlanePixel(eye, direction);
-if (pixel == null) { cursor.hide(); return; }
-double px = Math.max(0, Math.min(width, pixel[0]));
-double py = Math.max(0, Math.min(height, pixel[1]));
+CanvasCursor cursor = new CanvasCursor(viewer, "\uE000", 17, 0, 0); // glyph, height, hot spot x/y
 cursor.move(canvas, px, py);
 ```
 
-The hot spot `(hotspotX, hotspotY)` is in font pixels from the top-left of the glyph's line box,
-so `(0, 0)` puts the top-left of the glyph on the pointer. With `/pixelay debug layout` a magenta dot
-marks the exact hot spot.
+The hot spot is in font pixels from the top-left of the glyph, so `(0, 0)` puts the glyph's top-left
+pixel on the pointer. The cursor sits one depth step above everything else on its canvas: as close to
+the drawing as possible, so it does not drift from the pointed pixel when seen at an angle.
+With `/pixelay debug layout` a magenta dot marks the exact hot spot.
 
-The cursor is lifted towards the viewer by `cursor.depth-offset`, so it is always above other text.
-
-Full flow: [[Example: Menu Screen]].
+[[Screens]] move the cursor for you.

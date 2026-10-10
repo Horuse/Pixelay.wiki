@@ -21,8 +21,8 @@ CanvasText.packet(viewer, x, y, heightPx, content);  // one player
 CanvasText.fake(viewer, x, y, heightPx, content);    // packets only
 ```
 
-The text box is exactly the drawn text: from the first to the last pixel horizontally,
-`9 × lines` font pixels plus the line gaps vertically. Long text wraps at `text.line-width`, or at the
+The text box is exactly the drawn text: from the first to the last pixel horizontally; vertically the
+lines (9 font pixels each, 10 apart), stretched by glyphs taller than a line (icons). Long text wraps at `text.line-width`, or at the
 width a layout gives it.
 
 ## CanvasButton
@@ -35,8 +35,8 @@ CanvasButton.packet(viewer, x, y, heightPx, content, onClick);
 CanvasButton.fake(viewer, x, y, heightPx, content, onClick);
 ```
 
-Server and per-player buttons get an `Interaction` hitbox and work out of the box. Fake buttons have
-no server entity: route clicks yourself, see [[Clicks and Cursor]].
+Buttons in every render mode are clicked the same way, on their exact box, once clicks reach their
+canvas: `canvas.worldClicks(true)` in the world, or a [[Screens|screen]]. See [[Clicks and Cursor]].
 
 ## CanvasCursor
 
@@ -52,10 +52,4 @@ The hot spot is given in font pixels from the top-left of the glyph. See [[Examp
 
 ## CanvasClickCatcher
 
-Catches the raw attack/use click of a player in spectator mode looking at a full-screen canvas,
-without spawning anything. Use it with a cursor and hit testing, see [[Example: Menu Screen]].
-
-```java
-CanvasClickCatcher catcher = new CanvasClickCatcher(viewer, player -> handleClick());
-catcher.spawn(canvas);
-```
+Low-level: catches the raw click of a spectator player. [[Screens]] use it for you.
