@@ -65,6 +65,8 @@ Components can be passed directly (`row(title, button)`); use `node(component)` 
 | `id(String)` | for `idAt(px, py)` hit testing and screen hover |
 | `anchor()` | the box pinned to the point of `mountAt` |
 | `onClick(player -> …)` | click handler for the whole box |
+| `state(State, style -> …)`, `disabled(…)`, `selected(…)` | states and their looks, see [[States and Events]] |
+| `onHoverEnter`, `onHoverLeave` | hover events, see [[States and Events]] |
 
 `Insets(top, right, bottom, left)`, plus `Insets.all(v)`, `Insets.of(vertical, horizontal)`,
 `Insets.top(v)`, `bottom`, `left`, `right`.
@@ -123,11 +125,26 @@ Great for corners, badges and overlays.
 
 ## Text wrapping
 
-Width flows down like in CSS: a column, a stack or a grid cell gives its children its width, a row
-gives growing children the space that is left. Text wraps to that width (Pixelay sets the
-`TextDisplay` line width per element), so the height includes the extra lines. A word is never
-broken; a word wider than its box overflows (shown red in [[Debugging]]).
-`text.line-width` in `config.yml` is the upper limit.
+Width flows down like in CSS: a column, a stack or a grid cell gives its children its width, a row gives
+growing children the space that is left. Pixelay breaks the lines itself and the client only draws them,
+so what is measured is exactly what is shown. `text.line-width` in `config.yml` is the upper limit.
+
+Lines break at spaces (the space is dropped) and after a hyphen (it stays at the line end); `\n` and
+`<br>` always break. Set the rules like CSS, on `node(component)` or on the component:
+
+| Method | CSS | Meaning |
+|--------|-----|---------|
+| `whiteSpace(NORMAL)` | `white-space: normal` | Wrap to the width (default) |
+| `whiteSpace(NOWRAP)` | `white-space: nowrap` | Never wrap; a long line overflows |
+| `wordBreak(NORMAL)` | `word-break: normal` | Never break inside a word; a long word overflows (default) |
+| `wordBreak(BREAK_WORD)` | `overflow-wrap: break-word` | Break a word only when it does not fit a line of its own |
+| `wordBreak(BREAK_ALL)` | `word-break: break-all` | Break between any two characters |
+
+```java
+node(description).width(600).wordBreak(TextWrap.WordBreak.BREAK_WORD)
+```
+
+An overflowing word shows red in [[Debugging]].
 
 ## Clicks and hit testing
 

@@ -43,8 +43,8 @@ ScreenSession.builder(player)
 | `onOpen`, `onClose`, `onHover`, `onScaleChanged` | none | Callbacks |
 
 `onClose` gets a `CloseReason`: `CLOSED` (you called `close()`), `QUIT` or `SHUTDOWN`.
-`onHover` gets the id of the box under the cursor (see `Box.id`); the layout is refreshed right after it,
-so texts can highlight the hovered element.
+The cursor drives the hover state and events of the layout (see [[States and Events]]); `onHover` also
+gets the id of the box under the cursor (see `Box.id`).
 
 At runtime: `session.cursor()`, `hovered()`, `scale()`, `calibrate()`, `setContent(layout)`,
 `refresh()`, `close()`. `ScreenSession.of(player)` and `isInSession(player)` find a player's session.

@@ -1,77 +1,68 @@
 # Example: Card Grid
 
-Selectable cards in a grid that fills column by column; a card can span several rows. Each card is a whole clickable box with an id for hover effects. Use it as the content of a [[Screens|screen]] (hover comes from `onHover`) or on a canvas with `worldClicks(true)`.
+Selectable cards in a grid that fills column by column; a card can span several rows. The chosen card is `SELECTED`, cards that can not be chosen are `DISABLED` and the card under the cursor is highlighted (see [[States and Events]]).
 
 ```java
 import static dev.horuse.pixelay.layout.Layout.*;
 
 import dev.horuse.pixelay.components.CanvasText;
 import dev.horuse.pixelay.content.TextContent;
-import dev.horuse.pixelay.data.Canvas;
 import dev.horuse.pixelay.layout.Align;
 import dev.horuse.pixelay.layout.Grid;
 import dev.horuse.pixelay.layout.Insets;
 import dev.horuse.pixelay.layout.Justify;
 import dev.horuse.pixelay.layout.LayoutItem;
 import dev.horuse.pixelay.layout.MountedLayout;
+import dev.horuse.pixelay.layout.State;
 import java.util.List;
+import java.util.function.Predicate;
 import org.bukkit.entity.Player;
 
-/** Selectable cards in a grid; a tall card spans several rows. Clicks come from your hit testing. */
+/**
+ * Selectable cards in a grid: the chosen card is SELECTED, cards that can not be chosen are DISABLED (their
+ * clicks are swallowed), and the card under the cursor is highlighted. A tall card spans several rows.
+ */
 public final class CardGrid {
 
-    public record Card(String id, String icon, String name, String info, int rowSpan) {}
+    public record Card(String id, String icon, String name, int rowSpan) {}
 
-    private final MountedLayout layout;
+    private final Player viewer;
+    private final Predicate<Card> available;
     private String selected;
 
-    public CardGrid(Player viewer, List<Card> cards) {
-        LayoutItem[] items = cards.stream().map(card -> card(viewer, card)).toArray(LayoutItem[]::new);
-        layout = mount(
+    public CardGrid(Player viewer, Predicate<Card> available) {
+        this.viewer = viewer;
+        this.available = available;
+    }
+
+    /** Use it as the content of a ScreenSession, or mount it on a canvas with worldClicks(true). */
+    public MountedLayout build(List<Card> cards) {
+        LayoutItem[] items = cards.stream().map(this::card).toArray(LayoutItem[]::new);
+        return mount(
             column(
                 spacer(),
-                grid(items)
-                    .rows(repeat(3, px(136)))
-                    .autoColumns(px(220))
-                    .autoFlow(Grid.Flow.COLUMN)      // fill columns top to bottom
-                    .gap(8)
+                grid(items).rows(repeat(3, px(136))).autoColumns(px(220)).autoFlow(Grid.Flow.COLUMN).gap(8)
             ).padding(32)
         );
     }
 
-    private LayoutItem card(Player viewer, Card card) {
-        return column(
-            CanvasText.fake(viewer, 0, 0, 40, TextContent.of(card.icon())),
-            node(CanvasText.fake(viewer, 0, 0, 18, () -> (card.id().equals(selected) ? "<green>" : "<white>") + card.name()))
-                .margin(Insets.top(8)),
-            node(CanvasText.fake(viewer, 0, 0, 12, TextContent.of("<gray>" + card.info())))
-                .margin(Insets.top(10))
-        )
+    private LayoutItem card(Card card) {
+        CanvasText icon = CanvasText.fake(viewer, 0, 0, 40, TextContent.of(card.icon()));
+        CanvasText name = CanvasText.fake(viewer, 0, 0, 18, () -> available.test(card) ? "<white>" + card.name() : "<dark_gray>" + card.name());
+        return column(icon, node(name).margin(Insets.top(8)))
             .align(Align.CENTER)
             .justify(Justify.CENTER)
             .rowSpan(card.rowSpan())
-            .id(card.id())                          // hover: layout.idAt(px, py)
-            .onClick(player -> {
-                selected = card.id();
-                layout.refresh();
-            });
-    }
-
-    public MountedLayout layout() {
-        return layout;
-    }
-
-    public void show(Canvas canvas) {
-        layout.spawn(canvas);
-    }
-
-    /** Route a click at a canvas pixel (see the Menu Screen example). */
-    public boolean click(double px, double py, Player player) {
-        return layout.click(px, py, player);
+            .selected(() -> card.id().equals(selected))
+            .disabled(() -> !available.test(card))
+            .state(State.SELECTED, style -> style.background(0x4022AA22))
+            .state(State.HOVERED, style -> style.background(0x30FFFFFF))
+            .onClick(player -> selected = card.id());
     }
 }
 ```
 
-- `autoColumns(px(220))` creates as many columns as the cards need.
-- `rowSpan(n)` makes a tall card, other cards flow around it.
-- Use `layout().idAt(px, py)` for hover highlighting.
+- `autoColumns(px(220))` creates as many columns as the cards need; `rowSpan(n)` makes a tall card.
+- `selected(...)` and `disabled(...)` take conditions, checked on every refresh: a card turns disabled as soon as it becomes unavailable.
+- A click on a disabled card does nothing.
+- The name greys itself; a style only changes its own box.

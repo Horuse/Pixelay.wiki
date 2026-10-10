@@ -38,6 +38,7 @@ can never follow a rotated or lying canvas by itself.
   `node(button).padding(10)` grows the click zone; `margin` does not.
 - A box with `onClick` is clicked on its whole box too.
 - When several overlap, the one drawn on top wins (see [[Layers]]).
+- A disabled box swallows the click, also for everything inside it (see [[States and Events]]).
 - Outside a layout, a component is clicked on its text box.
 
 ## Cursor

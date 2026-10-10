@@ -18,5 +18,5 @@ A refresh only sends packets when the rendered text (or the box) actually change
 
 ## Multiple lines
 
-Use `<br>` or `\n`. Lines are 10 font pixels apart. Text also wraps by itself at the available width,
-never breaking a word (see [[Layout#text-wrapping]]).
+Use `<br>` or `\n`. Lines are 10 font pixels apart. Text also wraps by itself at the available width
+(see [[Layout#text-wrapping]] for the CSS-like rules).
