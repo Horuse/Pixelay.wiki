@@ -1,5 +1,7 @@
 # Example: Hover Descriptions
 
+![Hover Descriptions in game](images/hover-descriptions.gif)
+
 Hover events: each button on the left changes the description panel on the right while the cursor is over it, and is highlighted with a hover style. Use it as the content of a [[screen|Screens]].
 
 ```java

@@ -1,5 +1,7 @@
 # Example: Info Board
 
+![Info Board in game](images/info-board.png)
+
 A wall board with a centred title, a paragraph that wraps by itself and two live PlaceholderAPI values pinned to the bottom corners.
 
 ```java

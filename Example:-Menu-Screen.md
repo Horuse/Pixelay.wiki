@@ -1,5 +1,7 @@
 # Example: Menu Screen
 
+![Menu Screen in game](images/menu-screen.png)
+
 A private full-screen menu in one call: `ScreenSession` puts the player in front of the canvas, moves the cursor, routes clicks to the layout and shows the size calibration to players who never did it. See [[Screens]].
 
 ```java

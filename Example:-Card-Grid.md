@@ -1,5 +1,7 @@
 # Example: Card Grid
 
+![Card Grid in game](images/card-grid.gif)
+
 Selectable cards in a grid that fills column by column; a card can span several rows. The chosen card is `SELECTED`, cards that can not be chosen are `DISABLED` and the card under the cursor is highlighted (see [[States and Events]]).
 
 ```java

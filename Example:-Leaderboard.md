@@ -1,5 +1,7 @@
 # Example: Leaderboard
 
+![Leaderboard in game](images/leaderboard.png)
+
 A top-10 table built with a CSS grid: a narrow rank column, a flexible name column and an auto-sized score column aligned right. It implements `CanvasSurface`, so Pixelay refreshes and self-heals it.
 
 ```java
