@@ -33,8 +33,9 @@ public final class Leaderboard implements CanvasSurface {
     private final Canvas canvas;
     private final MountedLayout layout;
 
+    /** @param center centre of the board; its yaw is the way the board faces (0 = south) */
     public Leaderboard(Location center, Scores scores) {
-        canvas = new Canvas(center, 90f, new CanvasResolution(240, 200, 3, 2.5));
+        canvas = new Canvas(center, center.getYaw(), new CanvasResolution(240, 200, 3, 2.5));
 
         List<LayoutItem> cells = new ArrayList<>();
         cells.add(text("<gray>#"));

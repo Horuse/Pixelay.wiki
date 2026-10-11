@@ -27,11 +27,12 @@ public final class MapMarkers {
     private final List<MountedLayout> markers = new ArrayList<>();
 
     /**
-     * @param center centre of the map picture, {@code depthOffset} the distance from it to the picture's face
+     * @param center centre of the map picture (its yaw turns the map), {@code depthOffset} the distance from it
+     *     to the picture's face
      */
     public MapMarkers(Location center, float depthOffset) {
         // 1 px = 1 world block of a 2000x1000 region; pixels stay square: 2000/1000 = 6/3.
-        canvas = new Canvas(center, 0f, -90f, 0f, depthOffset, new CanvasResolution(2000, 1000, 6, 3))
+        canvas = new Canvas(center, center.getYaw(), -90f, 0f, depthOffset, new CanvasResolution(2000, 1000, 6, 3))
             .worldClicks(true);
     }
 

@@ -15,11 +15,11 @@ import dev.horuse.pixelay.layout.State;
 import org.bukkit.entity.Player;
 
 /** Hover events: buttons on the left describe themselves in a panel on the right while hovered. */
-public final class Tooltip {
+public final class HoverDescriptions {
 
     private static final String HINT = "<gray>Point at a button";
 
-    private Tooltip() {}
+    private HoverDescriptions() {}
 
     /** Use it as the content of a ScreenSession (the cursor drives the hover). */
     public static MountedLayout build(Player viewer) {

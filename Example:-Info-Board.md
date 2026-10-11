@@ -18,9 +18,10 @@ public final class InfoBoard {
     private final Canvas canvas;
     private final MountedLayout layout;
 
+    /** @param center centre of the board; its yaw is the way the board faces (0 = south) */
     public InfoBoard(Location center) {
-        // 320x180 px on a 4x2.25 block wall, facing south
-        canvas = new Canvas(center, 0f, new CanvasResolution(320, 180, 4, 2.25));
+        // 320x180 px on a 4x2.25 block wall
+        canvas = new Canvas(center, center.getYaw(), new CanvasResolution(320, 180, 4, 2.25));
 
         CanvasText title = new CanvasText(0, 0, 24, TextContent.of("<gold><b>Welcome to the server"));
         CanvasText rules = new CanvasText(0, 0, 10, TextContent.of(
