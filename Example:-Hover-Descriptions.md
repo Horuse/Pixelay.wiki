@@ -1,6 +1,6 @@
 # Example: Hover Descriptions
 
-Hover events: each button on the left changes the description panel on the right while the cursor is over it, and is highlighted with a hover style. Use it as the content of a [[Screens|screen]].
+Hover events: each button on the left changes the description panel on the right while the cursor is over it, and is highlighted with a hover style. Use it as the content of a [[screen|Screens]].
 
 ```java
 import static dev.horuse.pixelay.layout.Layout.*;

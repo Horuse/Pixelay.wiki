@@ -36,7 +36,7 @@ CanvasButton.fake(viewer, x, y, heightPx, content, onClick);
 ```
 
 Buttons in every render mode are clicked the same way, on their exact box, once clicks reach their
-canvas: `canvas.worldClicks(true)` in the world, or a [[Screens|screen]]. See [[Clicks and Cursor]].
+canvas: `canvas.worldClicks(true)` in the world, or a [[screen|Screens]]. See [[Clicks and Cursor]].
 
 ## CanvasCursor
 

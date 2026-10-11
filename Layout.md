@@ -150,7 +150,7 @@ An overflowing word shows red in [[Debugging]].
 
 A clickable component is clicked on its whole box, padding included; a box with `onClick` on its whole
 box too. The one drawn on top wins. Clicks reach the layout by themselves on a canvas with
-`worldClicks(true)` or in a [[Screens|screen]]; you can also route them yourself:
+`worldClicks(true)` or in a [[screen|Screens]]; you can also route them yourself:
 
 ```java
 ui.click(px, py, player);   // the topmost clickable box under the point

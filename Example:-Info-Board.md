@@ -56,4 +56,4 @@ public final class InfoBoard {
 
 - `space(16)` is a fixed gap, `spacer()` pushes the last row to the bottom.
 - `rules` wraps to the column width (320 − 2×16 px) automatically.
-- Call `refresh()` on a timer, or turn the class into a [[Surfaces|surface]] like in [[Example: Leaderboard]].
+- Call `refresh()` on a timer, or turn the class into a [[surface|Surfaces]] like in [[Example: Leaderboard]].
