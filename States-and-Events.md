@@ -20,11 +20,13 @@ node(button).padding(16)
 | `State.DISABLED` | `:disabled` | `disabled(true)` or `disabled(() -> condition)` |
 | `State.HOVERED` | `:hover` | The pointer (a [[Screens|screen]] cursor), over the box or a box inside it |
 | `State.SELECTED` | `:checked` | `selected(true)` or `selected(() -> condition)` |
-| custom | `:state(name)` | `state("name", true)` |
+| custom | `:state(name)` | `toggle("name", true)`, like `classList.toggle` |
 
 - Conditions (`() -> ...`) are checked on every refresh of the layout, so a card becomes disabled as soon
   as its last slot is taken.
 - `is(State.X)` and `is("name")` tell the current state.
+- Like CSS, only the topmost box under the cursor (the one a click would reach) and its ancestors are hovered,
+  not the boxes drawn under it.
 - A **disabled** box swallows clicks: nothing runs, not even a parent's `onClick`, and the same for
   everything inside it.
 
@@ -36,10 +38,12 @@ state. A style sets:
 | Method | Changes |
 |--------|---------|
 | `background(argb)` | The box background |
-| `text("...")`, `text(TextContent)` | The text of the component (on `node(component)`) |
+| `text("...")`, `text(TextContent)` | The text of the component (on `node(component)`; on a container it is ignored, with a warning in the log) |
+| `padding(...)`, `margin(Insets)` | Padding and margin; the layout is redone |
 
-When several states apply, the more important one wins: `DISABLED`, then `HOVERED`, then `SELECTED`,
-then custom states in the order their styles were declared. Unset properties keep their normal value.
+When several states apply, the style declared later wins, property by property, as with CSS rules of the
+same specificity. So declare `DISABLED` after `HOVERED`, and a disabled button will not light up under the
+cursor. Unset properties keep their normal value.
 
 A style changes only its own box. To restyle texts inside a box by the box's state (CSS
 `.card:hover .name`), use a `TextContent` that checks the state, or the hover events below.

@@ -17,7 +17,7 @@ Inside a [[Layout]] the layout places components, so `align` is not used there.
 
 ```java
 new CanvasText(x, y, heightPx, TextContent.of("<white>Hello"));
-CanvasText.packet(viewer, x, y, heightPx, content);  // one player
+CanvasText.perPlayer(viewer, x, y, heightPx, content);  // one player
 CanvasText.fake(viewer, x, y, heightPx, content);    // packets only
 ```
 
@@ -31,7 +31,7 @@ A text with a click handler.
 
 ```java
 new CanvasButton(x, y, heightPx, content, player -> { ... });
-CanvasButton.packet(viewer, x, y, heightPx, content, onClick);
+CanvasButton.perPlayer(viewer, x, y, heightPx, content, onClick);
 CanvasButton.fake(viewer, x, y, heightPx, content, onClick);
 ```
 

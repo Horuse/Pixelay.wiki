@@ -8,7 +8,7 @@ and clicks go to the layout under it.
 ScreenSession.builder(player)
     .camera(viewLocation)                    // where the camera stands and which way it looks
     .content(canvas -> mount(myLayout))      // the UI, built for the player's canvas
-    .calibration(CalibrationScreen.defaults())
+    .calibration(CalibrationScreen.options().build())
     .onClose((session, reason) -> ...)
     .open();
 ```
@@ -56,12 +56,15 @@ fix it once on the calibration screen: four corner marks, `-`/`+` and Done. The 
 `ScreenScaleStore`, and a player with no saved size sees the calibration first.
 
 ```java
-CalibrationScreen.defaults()
-    .withTexts(hint, minus, plus, done, doneHover)       // MiniMessage
-    .withValue(percent -> "<yellow>" + percent + "%")
-    .withCornerGlyphs(new String[] { "\uE350", "\uE351", "\uE352", "\uE353" }, 60)
-    .withSizes(56, 72, 110, 72)
-    .withStep(0.05);
+CalibrationScreen.options()                                 // every setter is optional
+    .hint("<white>Fit the 4 marks to your screen")             // MiniMessage
+    .buttons("<white>-", "<white>+")
+    .done("<green>Done", "<yellow>Done")                       // normal, under the cursor
+    .value(percent -> "<yellow>" + percent + "%")
+    .cornerGlyphs(new String[] { "\uE350", "\uE351", "\uE352", "\uE353" }, 60)
+    .sizes(56, 72, 110, 72)                                    // hint, value, buttons, done
+    .step(0.05)
+    .build();
 ```
 
 Without glyphs the corner marks are drawn as panels, so it works without a resource pack. With glyphs,

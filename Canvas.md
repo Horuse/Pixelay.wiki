@@ -39,14 +39,14 @@ A canvas is not clickable in the world by default. `canvas.worldClicks(true)` ma
 |--------|---------|
 | `pixelToWorld(x, y)` | World location of a pixel on the text layer, in front of the surface |
 | `anchorX(HAlign)`, `anchorY(VAlign)`, `anchorPoint(h, v)` | Edge/centre coordinates inside the padding |
-| `pixelFromRay(origin, direction)` | The pixel a ray hits, or `null` outside the canvas |
-| `rayPlanePixel(origin, direction)` | Same, but also outside the bounds (for clamping) |
+| `rayHitInside(origin, direction)` | The pixel a ray hits, or `null` outside the canvas |
+| `rayHit(origin, direction)` | Same, but also outside the bounds (for clamping) |
 | `scaleForHeightPx(px)`, `blocksForHeightPx(px)` | Conversions used by renderers |
 
 Find what a player looks at:
 
 ```java
-double[] pixel = canvas.pixelFromRay(player.getEyeLocation().toVector(),
+double[] pixel = canvas.rayHitInside(player.getEyeLocation().toVector(),
         player.getEyeLocation().getDirection());
 if (pixel != null) {
     // pixel[0], pixel[1]

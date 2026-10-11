@@ -25,8 +25,9 @@ layers flicker into each other from far away; too big and things float off the s
 
 ## Seeing the layers
 
-`/pixelay debug layers` pulls all layers 0.1 block apart, for everyone, like the 3D view of browser
-devtools. Look at a canvas from the side; run it again to restore. Together with
+`/pixelay debug layers` pulls the layers of your private (`fake` and `perPlayer`) canvases 0.1 block
+apart, like the 3D view of browser devtools. Only you see it; shared canvases stay as they are, since their
+entities are the same for everyone. Look at a canvas from the side; run it again to restore. Together with
 `/pixelay debug layout` you see every box as its own sheet.
 
 ## Common problems

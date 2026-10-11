@@ -36,7 +36,7 @@ public final class MenuScreen {
                         .onClick(p -> ScreenSession.of(p).ifPresent(ScreenSession::close))
                 ).align(Align.CENTER).padding(120)
             ))
-            .calibration(CalibrationScreen.defaults())
+            .calibration(CalibrationScreen.options().build())
             .onClose((session, reason) -> player.sendMessage("Menu closed: " + reason))
             .open();
     }

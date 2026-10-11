@@ -5,7 +5,7 @@ Every component is drawn by a renderer. Pick one with the factory method:
 | Mode | Factory | Entities | Who sees it | Clicks |
 |------|---------|----------|-------------|--------|
 | Server | constructor | Real `TextDisplay` (+ `Interaction`) | Everyone | Automatic |
-| Per-player | `.packet(viewer, …)` | Real entities, hidden from others | One player | Automatic |
+| Per-player | `.perPlayer(viewer, …)` | Real entities, hidden from others | One player | Automatic |
 | Fake | `.fake(viewer, …)` | None on the server, packets only | One player | Your hit testing |
 
 **Which one?**
