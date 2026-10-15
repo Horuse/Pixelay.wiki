@@ -25,5 +25,6 @@
 - [[Example: Menu Screen]]
 - [[Example: Card Grid]]
 - [[Example: Hover Descriptions]]
+- [[Example: Item Shop]]
 - [[Example: Custom Cursor]]
 - [[Example: Map Markers]]
